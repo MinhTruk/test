@@ -1,26 +1,246 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Công cụ 8 – SaveLab</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#101510">
+<title>Spelling Bee Solver Pro</title>
 <style>
-*{box-sizing:border-box;margin:0}
-body{min-height:100vh;display:grid;place-items:center;text-align:center;color:#eef1ff;font-family:"Lexend","Segoe UI",Roboto,system-ui,sans-serif;
-background:radial-gradient(900px 600px at 20% 0%,#1b1f5e,transparent 60%),radial-gradient(800px 600px at 100% 100%,#4a0f48,transparent 55%),#070a1c;overflow:hidden}
-.ring{width:140px;height:140px;margin:0 auto 26px;border-radius:50%;border:6px solid transparent;border-top-color:#2ee6ff;border-right-color:#ff3da6;animation:r 1.4s linear infinite;box-shadow:0 0 40px rgba(46,230,255,.4)}
-@keyframes r{to{transform:rotate(360deg)}}
-h1{font-size:clamp(2rem,6vw,3.6rem);animation:in .8s cubic-bezier(.2,1.4,.4,1) both}
-p{color:#9aa4d6;margin:12px 0 28px}
-a{display:inline-block;color:#fff;text-decoration:none;font-weight:800;padding:13px 28px;border-radius:14px;background:linear-gradient(110deg,#8a5bff,#ff3da6);transition:transform .2s}
-a:hover{transform:scale(1.07)}
-@keyframes in{from{opacity:0;transform:translateY(-40px) scale(.6)}}
+:root{color-scheme:dark;--bg:#0d120e;--panel:#151d17;--panel2:#1c271f;--panel3:#243128;--line:#314237;--text:#eef4ed;--muted:#9aa99d;--soft:#c8d3ca;--accent:#d8f27b;--accent2:#a8cb51;--gold:#f2c86b;--red:#ff9999;--shadow:0 22px 70px #0005;--radius:22px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -18%,#263b2b 0,transparent 44%),var(--bg);color:var(--text);font:14px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}.shell{width:min(1160px,calc(100% - 34px));margin:auto;padding:27px 0 55px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:30px}.brand{display:flex;align-items:center;gap:11px;font-size:12px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:#d6e0d5}.brandmark{width:37px;height:37px;border-radius:12px;display:grid;place-items:center;background:var(--accent);color:#1b2415;font-size:20px;box-shadow:0 5px 25px #d8f27b35}.topright{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.dictstatus{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:11px}.dot{width:8px;height:8px;border-radius:50%;background:#778279}.dot.ready{background:var(--accent);box-shadow:0 0 12px #d8f27b99}.iconbtn{border:1px solid var(--line);background:#18221b;color:var(--soft);border-radius:10px;padding:8px 11px;font-size:12px}.hero{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:25px}.eyebrow{font-size:10px;color:var(--accent);letter-spacing:.19em;font-weight:900;text-transform:uppercase}.hero h1{font-size:clamp(37px,6.8vw,66px);line-height:.98;letter-spacing:-.065em;margin:9px 0 13px}.hero h1 span{color:var(--accent)}.hero p{max-width:650px;color:var(--muted);margin:0;font-size:14px}.hero-note{max-width:240px;text-align:right;color:#8f9f91;font-size:11px;line-height:1.5}.panel{background:linear-gradient(150deg,#19231c,#131a15);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.setup{padding:24px;margin-bottom:17px}.setup-head{display:flex;align-items:start;justify-content:space-between;gap:16px;margin-bottom:17px}.kicker{color:var(--muted);font-size:10px;letter-spacing:.15em;font-weight:900;text-transform:uppercase}.setup-title{font-size:17px;font-weight:850;margin-top:3px}.rules{color:var(--muted);font-size:11px;text-align:right;max-width:350px}.hive-layout{display:grid;grid-template-columns:245px 1fr;gap:22px;align-items:center}.hive{width:220px;height:190px;position:relative;margin:auto}.cell{position:absolute;width:65px;height:72px;clip-path:polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0 50%);background:#2b3a2e;display:grid;place-items:center}.cell input{width:100%;height:100%;border:0;outline:0;background:transparent;color:var(--text);font-size:24px;font-weight:900;text-align:center;text-transform:uppercase;caret-color:var(--accent)}.cell:focus-within{background:#536c39}.cell.center{left:77px;top:59px;background:var(--accent)}.cell.center input{color:#172015}.cell.o1{left:77px;top:-2px}.cell.o2{left:132px;top:29px}.cell.o3{left:132px;top:91px}.cell.o4{left:77px;top:122px}.cell.o5{left:22px;top:91px}.cell.o6{left:22px;top:29px}.cell input::placeholder{color:#839084}.hive-help{text-align:center;margin-top:3px;color:var(--muted);font-size:10px}.setup-side{min-width:0}.setup-side .hint{color:var(--muted);font-size:12px;margin:0 0 13px}.letters-preview{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:15px}.letter-pill{border:1px solid #445745;background:#202d23;color:#dce7d9;border-radius:9px;min-width:31px;height:34px;display:grid;place-items:center;font-size:12px;font-weight:850}.letter-pill.required{background:var(--accent);border-color:var(--accent);color:#1a2415}.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:1px solid #46584a;background:#253328;color:var(--text);padding:10px 14px;border-radius:11px;font-size:12px;font-weight:800;transition:.17s}.btn:hover{transform:translateY(-1px);border-color:#a5c36c}.btn.primary{background:var(--accent);color:#1a2416;border-color:var(--accent)}.btn.primary:hover{background:#e4ff94}.btn.subtle{background:transparent}.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}.more-options{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-top:1px solid #2c3a30;margin-top:19px;padding-top:16px}.option{display:flex;gap:7px;align-items:center;color:var(--soft);font-size:11px}.option input{accent-color:var(--accent)}.option select{background:#111812;color:var(--text);border:1px solid #405244;border-radius:8px;padding:7px 9px;font-size:11px}.quality-note{margin-left:auto;color:#859487;font-size:10px;max-width:360px}.statusline{margin-top:13px;color:var(--muted);font-size:11px;min-height:17px}.statusline.error{color:var(--red)}.progress{display:none;margin-top:8px;height:4px;background:#2b382e;border-radius:10px;overflow:hidden}.progress>i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}.main-grid{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:17px;align-items:start}.workspace{min-width:0}.side{padding:19px;position:sticky;top:16px}.stats-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.stat{background:#1d2a20;border:1px solid #2d4031;border-radius:14px;padding:13px}.stat-label{color:var(--muted);font-size:9px;letter-spacing:.12em;text-transform:uppercase;font-weight:850}.stat-value{font-size:25px;font-weight:900;letter-spacing:-.045em;margin-top:3px}.stat-desc{font-size:10px;color:#8a9b8c;margin-top:2px}.side-divider{height:1px;background:#2c3b30;margin:18px 0}.side h3{font-size:12px;margin:0 0 10px}.length-bars{display:grid;gap:7px}.barrow{display:grid;grid-template-columns:28px 1fr 34px;align-items:center;gap:8px;font-size:10px;color:var(--muted)}.bar{height:6px;border-radius:20px;background:#29372d;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent);border-radius:20px}.source-info{font-size:10px;color:#89988b;line-height:1.6}.source-info strong{color:#cbd8cc}.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);padding:0 7px;margin-top:19px;overflow-x:auto}.tab{padding:12px 13px;border:0;background:transparent;color:#91a092;font-weight:850;font-size:12px;border-bottom:2px solid transparent;white-space:nowrap}.tab.active{color:var(--accent);border-bottom-color:var(--accent)}.tab .count{font-size:10px;color:#8e9e90;margin-left:5px}.result-panel{border-top:0;border-radius:0 0 var(--radius) var(--radius);box-shadow:none;overflow:hidden}.result-tools{padding:15px 17px 12px;border-bottom:1px solid #2b392f}.toolrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.result-title{font-weight:900;font-size:14px}.result-sub{color:var(--muted);font-size:10px;margin-top:2px}.tool-actions{display:flex;gap:7px;flex-wrap:wrap}.smallbtn{border:1px solid #405143;background:#202c23;color:#d9e4d9;padding:7px 10px;border-radius:9px;font-size:10px;font-weight:800}.smallbtn:hover{border-color:var(--accent)}.filters{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:13px}.filter{border:1px solid #34463a;background:#19241c;color:#aab8ab;border-radius:8px;padding:6px 9px;font-size:10px;font-weight:800}.filter.active{background:var(--accent);border-color:var(--accent);color:#1a2415}.searchbox{margin-left:auto;display:flex;gap:6px}.searchbox input{width:145px;background:#111812;border:1px solid #35473a;color:var(--text);border-radius:8px;padding:6px 9px;font-size:10px;outline:none}.searchbox input:focus{border-color:var(--accent)}.sortselect{background:#111812;border:1px solid #35473a;color:#d6e0d6;border-radius:8px;padding:6px 8px;font-size:10px}.word-area{padding:17px;min-height:180px}.word-grid{display:flex;flex-wrap:wrap;gap:7px}.wordchip{border:1px solid #35483a;background:#202c23;color:#edf4e9;border-radius:9px;padding:7px 10px;font-size:12px;font-weight:800;letter-spacing:.01em;min-height:34px}.wordchip:hover{border-color:#a7c56e;background:#2a392c}.wordchip.historic{border-color:#7c8b4d;color:#eff8d5}.wordchip.pangram{background:#34451f;border-color:#849f46;color:#f0ffbf}.wordchip.checked{opacity:.45;text-decoration:line-through}.wordchip .tiny{font-size:8px;color:#d3e79c;margin-left:4px}.empty{color:var(--muted);font-size:12px;padding:20px 5px}.hidden{display:none!important}.pangram-intro{padding:17px 17px 0;color:#acb9ac;font-size:11px}.pangram-area{padding:15px 17px 20px;min-height:130px}.pangram-grid{display:flex;flex-wrap:wrap;gap:9px}.pangram-card{border:1px solid #657b3d;background:linear-gradient(140deg,#31431f,#202c1c);border-radius:13px;padding:12px 15px;min-width:140px}.pangram-word{font-size:15px;font-weight:900;color:#f0ffc7;letter-spacing:.02em}.pangram-meta{color:#acbf83;font-size:9px;margin-top:3px}.analysis-content{padding:18px}.analysis-top{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:17px}.analysis-card{background:#1d2a20;border:1px solid #2e4132;border-radius:13px;padding:13px}.analysis-card b{display:block;font-size:19px}.analysis-card span{font-size:10px;color:var(--muted)}.letter-analysis{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}.letterstat{background:#202c23;border:1px solid #334538;border-radius:10px;text-align:center;padding:9px 2px}.letterstat b{font-size:16px}.letterstat small{display:block;font-size:9px;color:var(--muted)}.hint-box{background:#1a271d;border:1px solid #344a37;border-radius:13px;padding:13px;margin-top:15px;color:#aab8aa;font-size:10px;line-height:1.6}.hint-box strong{color:#e1eddf}.empty-state{padding:35px 20px;text-align:center;color:#879688;font-size:12px}.empty-state .bee{font-size:28px;margin-bottom:8px}.foot{margin-top:18px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#738276;font-size:10px}.foot a{color:#b9d77b;text-decoration:none}.foot a:hover{text-decoration:underline}.toast{position:fixed;left:50%;bottom:23px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#e1f59e;color:#1b2517;padding:10px 16px;border-radius:10px;font-size:11px;font-weight:850;box-shadow:0 12px 35px #0006;transition:.22s;z-index:20}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:850px){.main-grid{grid-template-columns:1fr}.side{position:static}.stats-grid{grid-template-columns:repeat(4,1fr)}.side-divider,.side h3,.length-bars,.source-info{display:none}.hero-note{display:none}}
+@media(max-width:600px){.shell{width:min(100% - 22px,1160px);padding-top:17px}.hero{display:block}.hero h1{font-size:44px}.setup{padding:17px}.hive-layout{grid-template-columns:1fr;gap:12px}.hive{height:185px}.setup-side{text-align:center}.letters-preview,.actions{justify-content:center}.rules{text-align:left}.setup-head{display:block}.stats-grid{grid-template-columns:repeat(2,1fr)}.result-tools{padding:13px}.toolrow{align-items:flex-start}.filters{gap:5px}.searchbox{margin-left:0;flex:1}.searchbox input{width:100%}.analysis-top{grid-template-columns:repeat(2,1fr)}.letter-analysis{grid-template-columns:repeat(4,1fr)}.foot{display:block}.foot span{display:block;margin-top:5px}}
 </style>
 </head>
 <body>
-<div><div class="ring"></div><h1>Công cụ 8</h1><p>Trang này đang chờ nội dung. Sẽ cập nhật sau.</p><a href="index.html">Về trang chủ</a></div>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand"><div class="brandmark">B</div><span>Word Lab <span style="color:#667669">/</span> Spelling Bee Pro</span></div>
+    <div class="topright"><div class="dictstatus"><i class="dot" id="stateDot"></i><span id="stateText">Đang khởi tạo từ điển...</span></div><button class="iconbtn" id="reloadDict" title="Tải lại dữ liệu">↻ Reload</button></div>
+  </header>
+
+  <section class="hero">
+    <div><div class="eyebrow">Seven letters · Smart candidate ranking</div><h1>Find the words.<br><span>Keep the likely ones.</span></h1><p>Tìm từ theo luật Spelling Bee, ưu tiên những từ quen thuộc hoặc từng xuất hiện trong đáp án NYT. Kết quả được chia theo độ dài, còn Pangram nằm trong tab riêng.</p></div>
+    <div class="hero-note">DEFAULT MODE<br><strong style="color:var(--accent)">Likely candidates only</strong><br>Ưu tiên từ có cơ sở từ vựng tốt, hạn chế từ quá hiếm / chuyên ngành.</div>
+  </section>
+
+  <section class="panel setup">
+    <div class="setup-head"><div><div class="kicker">01 / Letter hive</div><div class="setup-title">Nhập 7 chữ cái của puzzle</div></div><div class="rules">Một chữ trung tâm bắt buộc · chỉ dùng 7 chữ đã cho · được phép lặp chữ · tối thiểu 4 ký tự</div></div>
+    <div class="hive-layout">
+      <div><div class="hive" aria-label="Spelling Bee letter hive">
+        <div class="cell o1"><input id="outer0" maxlength="1" aria-label="Outer letter 1" placeholder="·"></div>
+        <div class="cell o2"><input id="outer1" maxlength="1" aria-label="Outer letter 2" placeholder="·"></div>
+        <div class="cell o3"><input id="outer2" maxlength="1" aria-label="Outer letter 3" placeholder="·"></div>
+        <div class="cell o4"><input id="outer3" maxlength="1" aria-label="Outer letter 4" placeholder="·"></div>
+        <div class="cell o5"><input id="outer4" maxlength="1" aria-label="Outer letter 5" placeholder="·"></div>
+        <div class="cell o6"><input id="outer5" maxlength="1" aria-label="Outer letter 6" placeholder="·"></div>
+        <div class="cell center"><input id="center" maxlength="1" aria-label="Required center letter" placeholder="★"></div>
+      </div><div class="hive-help">Ô vàng = chữ cái bắt buộc</div></div>
+      <div class="setup-side">
+        <p class="hint">Chữ sẽ tự chuyển sang ô kế tiếp. Có thể dán chuỗi 6 chữ cái vào một trong các ô ngoài.</p>
+        <div class="letters-preview" id="letterPreview"><span class="letter-pill required">★</span><span class="letter-pill">·</span><span class="letter-pill">·</span><span class="letter-pill">·</span><span class="letter-pill">·</span><span class="letter-pill">·</span><span class="letter-pill">·</span></div>
+        <div class="actions"><button class="btn primary" id="solveBtn" disabled>⌕ &nbsp; Find words</button><button class="btn" id="randomBtn">Random demo</button><button class="btn subtle" id="clearBtn">Clear</button></div>
+        <div class="statusline" id="status" role="status">Đang tải dictionary sources...</div>
+        <div class="progress" id="progress"><i id="progressBar"></i></div>
+      </div>
+    </div>
+    <div class="more-options">
+      <label class="option">Candidate filter <select id="quality"><option value="likely" selected>Likely only · khuyến nghị</option><option value="expanded">Expanded · thêm từ hợp lệ tiềm năng</option></select></label>
+      <label class="option">Minimum length <select id="minLength"><option value="4" selected>4 letters</option><option value="5">5 letters</option><option value="6">6 letters</option><option value="7">7 letters</option></select></label>
+      <label class="option"><input type="checkbox" id="hideChecked"> Ẩn từ đã đánh dấu</label>
+      <span class="quality-note">“Likely” ưu tiên đáp án NYT từng ghi nhận và từ vựng Mỹ thông dụng. “Expanded” mở rộng thêm nhóm từ ít phổ biến hơn.</span>
+    </div>
+  </section>
+
+  <div class="main-grid">
+    <main class="workspace">
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="words" role="tab" aria-selected="true">Words <span class="count" id="wordsTabCount">0</span></button>
+        <button class="tab" data-tab="pangrams" role="tab" aria-selected="false">✦ Pangrams <span class="count" id="pangramsTabCount">0</span></button>
+        <button class="tab" data-tab="analysis" role="tab" aria-selected="false">Analysis</button>
+      </nav>
+      <section class="panel result-panel" id="wordsPanel">
+        <div class="result-tools">
+          <div class="toolrow"><div><div class="result-title">Word bank</div><div class="result-sub" id="resultSub">Nhập bộ chữ cái để bắt đầu tìm kiếm.</div></div><div class="tool-actions"><button class="smallbtn" id="copyVisible" disabled>Copy filter</button><button class="smallbtn" id="copyAll" disabled>Copy all</button><button class="smallbtn" id="exportTxt" disabled>Export .txt</button></div></div>
+          <div class="filters" id="lengthFilters"><button class="filter active" data-length="all">All</button></div>
+          <div class="filters"><label class="searchbox"><input id="wordSearch" placeholder="Search word / prefix..." autocomplete="off"></label><select class="sortselect" id="sortMode" aria-label="Sort words"><option value="likely">Best chance</option><option value="length">Shortest first</option><option value="longest">Longest first</option><option value="alpha">A → Z</option></select></div>
+        </div>
+        <div class="word-area" id="wordArea"><div class="empty-state"><div class="bee">🐝</div>Nhập 7 chữ cái rồi nhấn <b>Find words</b>.</div></div>
+      </section>
+      <section class="panel result-panel hidden" id="pangramsPanel">
+        <div class="result-tools"><div class="toolrow"><div><div class="result-title">Pangram collection</div><div class="result-sub" id="pangramSub">Từ sử dụng đủ cả 7 chữ cái.</div></div><div class="tool-actions"><button class="smallbtn" id="copyPangrams" disabled>Copy pangrams</button></div></div></div>
+        <div class="pangram-intro">Mỗi từ bên dưới đều sử dụng ít nhất một lần tất cả bảy chữ cái trong hive. Không yêu cầu mỗi chữ chỉ xuất hiện đúng một lần.</div>
+        <div class="pangram-area" id="pangramArea"><div class="empty">Pangrams sẽ xuất hiện ở tab này.</div></div>
+      </section>
+      <section class="panel result-panel hidden" id="analysisPanel">
+        <div class="analysis-content" id="analysisContent"><div class="empty-state">Phân tích sẽ hiện sau khi giải puzzle.</div></div>
+      </section>
+    </main>
+
+    <aside class="panel side">
+      <div class="stats-grid">
+        <div class="stat"><div class="stat-label">Dictionary</div><div class="stat-value" id="dictCount">--</div><div class="stat-desc">candidate words</div></div>
+        <div class="stat"><div class="stat-label">Found</div><div class="stat-value" id="foundCount">0</div><div class="stat-desc">matching words</div></div>
+        <div class="stat"><div class="stat-label">Pangrams</div><div class="stat-value" id="pangramCount">0</div><div class="stat-desc">all 7 letters</div></div>
+        <div class="stat"><div class="stat-label">Points</div><div class="stat-value" id="scoreCount">0</div><div class="stat-desc">estimated total</div></div>
+      </div>
+      <div class="side-divider"></div>
+      <h3>Words by length</h3><div class="length-bars" id="sideBars"><div class="source-info">Chưa có dữ liệu.</div></div>
+      <div class="side-divider"></div>
+      <div class="source-info"><strong>Candidate confidence</strong><br>★ Historical: từ từng xuất hiện trong kho đáp án NYT.<br>● Common: từ thuộc nhóm từ vựng thông dụng / spell-checker Mỹ.<br><br><strong>Giới hạn</strong><br>NYT không công bố whitelist đầy đủ. Công cụ dự đoán khả năng được chấp nhận, không thể cam kết chính xác tuyệt đối.</div>
+    </aside>
+  </div>
+
+  <footer class="foot"><span>Sources: <a href="https://github.com/tedmiston/spelling-bee-answers" target="_blank" rel="noopener">NYT answer archive</a> · <a href="https://github.com/engramtech/scowl" target="_blank" rel="noopener">SCOWL wordlist</a> · <a href="https://github.com/first20hours/google-10000-english" target="_blank" rel="noopener">English frequency list</a></span><span>Dictionary cache is stored locally in this browser. No puzzle letters are uploaded.</span></footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+'use strict';
+const SOURCES = {
+  history: [
+    'https://cdn.jsdelivr.net/gh/tedmiston/spelling-bee-answers@main/outputs/Words.md',
+    'https://raw.githubusercontent.com/tedmiston/spelling-bee-answers/main/outputs/Words.md'
+  ],
+  scowl: [
+    'https://cdn.jsdelivr.net/gh/engramtech/scowl@v2/scowl.txt',
+    'https://raw.githubusercontent.com/engramtech/scowl/v2/scowl.txt'
+  ],
+  common: [
+    'https://cdn.jsdelivr.net/gh/first20hours/google-10000-english@master/20k.txt',
+    'https://raw.githubusercontent.com/first20hours/google-10000-english/master/20k.txt'
+  ]
+};
+const DB_NAME='bee-pro-dictionary';
+const DB_VERSION=1;
+const STORE='sources';
+const $=id=>document.getElementById(id);
+const state={history:new Map(),scowl:new Map(),common:new Map(),dictionary:new Map(),results:[],pangrams:[],letters:null,activeTab:'words',activeLength:'all',checked:new Set(),lastPuzzle:null};
+const outerInputs=Array.from({length:6},(_,i)=>$('outer'+i));
+const centerInput=$('center');
+let toastTimer=null;
+
+function setStatus(message,error=false){$('status').textContent=message;$('status').classList.toggle('error',error)}
+function setSourceStatus(message,ready=false){$('stateText').textContent=message;$('stateDot').classList.toggle('ready',ready)}
+function toast(message){const t=$('toast');t.textContent=message;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2100)}
+function fmt(n){return Number(n||0).toLocaleString('en-US')}
+function openDB(){return new Promise((resolve,reject)=>{if(!('indexedDB'in window))return reject(new Error('IndexedDB unavailable'));const req=indexedDB.open(DB_NAME,DB_VERSION);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(STORE))req.result.createObjectStore(STORE)};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+async function dbGet(key){const db=await openDB();return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readonly');const req=tx.objectStore(STORE).get(key);req.onsuccess=()=>{db.close();resolve(req.result||null)};req.onerror=()=>{db.close();reject(req.error)}})}
+async function dbPut(key,value){const db=await openDB();return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(value,key);tx.oncomplete=()=>{db.close();resolve()};tx.onerror=()=>{db.close();reject(tx.error)}})}
+async function fetchText(url){const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),45000);try{const response=await fetch(url,{signal:controller.signal,cache:'force-cache'});if(!response.ok)throw new Error('HTTP '+response.status);return await response.text()}finally{clearTimeout(timer)}}
+async function getSource(key){let cached=null;try{cached=await dbGet(key)}catch(e){console.warn('Cache read',key,e)}if(cached&&cached.length>100){setStatus('Loaded cached '+key+' dictionary source...');return cached}let last;for(const url of SOURCES[key]){try{const text=await fetchText(url);if(text.length<500)throw new Error('Source data too small');try{await dbPut(key,text)}catch(e){console.warn('Cache write',key,e)}return text}catch(e){last=e;console.warn('Source failed',url,e)}}throw last||new Error('Source unavailable')}
+
+function addMap(map,word,score=0){if(!/^[a-z]{4,}$/.test(word))return;map.set(word,Math.max(map.get(word)||0,score))}
+function parseHistory(text){const counts=new Map();const lines=text.split(/\r?\n/);let rowHits=0;
+  for(const line of lines){const s=line.trim();if(!s)continue;
+    // The archive's generated markdown is table/list oriented. Read isolated word cells only,
+    // never harvest prose from headings or descriptions.
+    if(s.includes('|')){const cells=s.split('|').map(x=>x.trim().replace(/^`|`$/g,''));for(const cell of cells){const w=cell.toLowerCase();if(/^[a-z]{4,}$/.test(w)&&!['word','words','total','count','date','puzzle','pangram','pangrams'].includes(w)){counts.set(w,(counts.get(w)||0)+1);rowHits++}}continue}
+    const bullet=s.match(/^[-*+]\s+([a-z]{4,})\s*$/i);if(bullet){const w=bullet[1].toLowerCase();counts.set(w,(counts.get(w)||0)+1);rowHits++;continue}
+    // Also accept one-word-per-line variants used by community exports.
+    const plain=s.match(/^([a-z]{4,})\s*$/i);if(plain){const w=plain[1].toLowerCase();if(!['word','words','total','count','date','puzzle','pangram','pangrams'].includes(w)){counts.set(w,(counts.get(w)||0)+1);rowHits++}}
+  }
+  // Fallback for common markdown formats with comma-separated word lists under a heading.
+  if(counts.size<500){for(const line of lines){if(!/\b(words|answers|accepted)\b/i.test(line)&&!/^\s*[-*|]/.test(line))continue;const tokens=line.match(/\b[a-z]{4,}\b/gi)||[];for(const token of tokens){const w=token.toLowerCase();if(!['words','answers','accepted','total','count','puzzle','pangram','pangrams'].includes(w))counts.set(w,(counts.get(w)||0)+1)}}}
+  return counts;
+}
+function parseScowl(text){const words=new Map();const allowedPos=new Set(['n','v','m','aj','av','a','n_v','aj_av','i','pn']);const bannedPos=new Set(['abbr','s','pre','suf','wp','we','x','c','pp','d']);
+  for(const raw of text.split(/\r?\n/)){
+    const line=raw.trim();if(!line||line.startsWith('#'))continue;
+    const colon=line.indexOf(':');if(colon<0)continue;
+    const header=line.slice(0,colon).trim();const headerTokens=header.split(/\s+/);const size=Number(headerTokens[0]);if(!Number.isFinite(size)||size>60||size<1)continue;
+    if(headerTokens.includes('GB')&&!headerTokens.includes('US'))continue;
+    if(headerTokens.some(t=>/^\[(?:abbr|offensive|vulgar|slur)/i.test(t)))continue;
+    let chunks=line.slice(colon+1).split(':');let idx=0;
+    if(chunks[0]&&/^\s*(?:[ABZCD_][.=?v~V\-@x]?|\+)\s*$/.test(chunks[0]))idx=1;
+    const lemmaSection=(chunks[idx]||'').trim();
+    const posMatch=lemmaSection.match(/<([^>]+)>/);const pos=posMatch?posMatch[1].split('/')[0].trim():'';
+    if(pos&&bannedPos.has(pos))continue;
+    if(pos&&!allowedPos.has(pos))continue;
+    if(/\{[^}]*\}|\((?:offensive|vulgar|archaic|obsolete|slang)[^)]*\)/i.test(lemmaSection))continue;
+    const candidates=[];
+    // First item in the lemma segment is the headword. Following segments contain accepted inflections.
+    const head=lemmaSection.match(/^[-@!]?([a-z]{4,})/i);if(head)candidates.push(head[1].toLowerCase());
+    const entrySegments=chunks.slice(idx+1);
+    for(const seg of entrySegments){
+      // Entries are comma-separated forms; strip explanatory parentheses and metadata first.
+      const clean=seg.replace(/\([^)]*\)/g,' ').replace(/<[^>]*>/g,' ');
+      const matches=clean.match(/\b[a-z]{4,}\b/gi)||[];
+      for(const m of matches)candidates.push(m.toLowerCase());
+    }
+    const score=size<=35?72:size<=50?58:43;
+    for(const word of candidates)addMap(words,word,score);
+  }
+  return words;
+}
+function parseCommon(text){const map=new Map();let rank=0;for(const line of text.split(/\r?\n/)){const w=line.trim().toLowerCase().replace(/^\d+\s+/,'');if(/^[a-z]{4,}$/.test(w)){rank++;addMap(map,w,Math.max(55,90-Math.floor(rank/700)))}}return map}
+function mergeDictionaries(){const all=new Map();
+  for(const [w,s] of state.scowl)addMap(all,w,s);
+  for(const [w,s] of state.common)addMap(all,w,Math.max(s,all.get(w)||0));
+  for(const [w,count] of state.history){all.set(w,Math.max(100+Math.min(25,count),all.get(w)||0))}
+  state.dictionary=all;$('dictCount').textContent=fmt(all.size);
+}
+async function loadDictionary(force=false){$('solveBtn').disabled=true;$('progress').style.display='block';$('progressBar').style.width='8%';setSourceStatus('Loading word sources...');setStatus('Đang nạp kho đáp án lịch sử, SCOWL và danh sách tần suất...');
+  if(force){for(const key of Object.keys(SOURCES)){try{const db=await openDB();await new Promise((res,rej)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).delete(key);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)});db.close()}catch(e){}}}
+  const tasks=[['history',20],['scowl',55],['common',80]];let completed=0;const errors=[];
+  await Promise.all(tasks.map(async([key])=>{try{const data=await getSource(key);if(key==='history')state.history=parseHistory(data);if(key==='scowl')state.scowl=parseScowl(data);if(key==='common')state.common=parseCommon(data);if(key==='history'&&state.history.size<100)throw new Error('Archive format could not be parsed');}catch(e){errors.push(key+': '+e.message);console.warn(key,e)}finally{completed++;$('progressBar').style.width=(10+completed*29)+'%';setStatus(`Đã xử lý ${completed}/3 nguồn từ điển...`)}}));
+  mergeDictionaries();$('progressBar').style.width='100%';$('progress').style.display='none';
+  const sourceCount=[state.history.size,state.scowl.size,state.common.size].filter(x=>x>0).length;
+  if(!sourceCount){setSourceStatus('Dictionary unavailable');setStatus('Không tải được nguồn từ điển. Hãy kiểm tra Internet rồi nhấn Reload.',true);return}
+  setSourceStatus(`Dictionary ready · ${sourceCount}/3 sources`,true);$('solveBtn').disabled=false;
+  const pieces=[];if(state.history.size)pieces.push(fmt(state.history.size)+' historical');if(state.scowl.size)pieces.push(fmt(state.scowl.size)+' SCOWL');if(state.common.size)pieces.push(fmt(state.common.size)+' common');
+  setStatus('Đã nạp '+pieces.join(' · ')+'. Chế độ Likely ưu tiên lịch sử NYT và từ phổ biến.');
+  if(state.lastPuzzle)solve();
+}
+
+function setActiveTab(tab){state.activeTab=tab;document.querySelectorAll('.tab').forEach(b=>{const active=b.dataset.tab===tab;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active))});$('wordsPanel').classList.toggle('hidden',tab!=='words');$('pangramsPanel').classList.toggle('hidden',tab!=='pangrams');$('analysisPanel').classList.toggle('hidden',tab!=='analysis')}
+function cleanInput(el){el.value=el.value.toUpperCase().replace(/[^A-Z]/g,'').slice(-1)}
+function updatePreview(){const values=[centerInput.value,...outerInputs.map(x=>x.value)];const pills=$('letterPreview');pills.replaceChildren();values.forEach((v,i)=>{const span=document.createElement('span');span.className='letter-pill'+(i===0?' required':'');span.textContent=v|| (i===0?'★':'·');pills.append(span)})}
+function getPuzzle(){const center=centerInput.value.trim().toLowerCase();const outer=outerInputs.map(x=>x.value.trim().toLowerCase()).join('');if(!/^[a-z]$/.test(center))throw new Error('Hãy nhập 1 chữ cái trung tâm.');if(!/^[a-z]{6}$/.test(outer))throw new Error('Hãy nhập đủ 6 chữ cái bên ngoài.');const all=center+outer;if(new Set(all).size!==7)throw new Error('7 chữ cái phải khác nhau.');return{center,letters:all,allowed:new Set(all)}}
+function qualityAllowed(word,score){const quality=$('quality').value;if(quality==='expanded')return state.dictionary.has(word);return score>=55}
+function wordScore(word){return state.dictionary.get(word)||0}
+function isPangram(word,letters){let mask=0;for(const ch of word)mask|=(1<<(ch.charCodeAt(0)-97));let target=0;for(const ch of letters)target|=(1<<(ch.charCodeAt(0)-97));return mask===target}
+function solve(){if(!state.dictionary.size){setStatus('Dictionary chưa sẵn sàng.',true);return}let puzzle;try{puzzle=getPuzzle()}catch(e){setStatus(e.message,true);return}
+  state.letters=puzzle;state.lastPuzzle={center:puzzle.center,outer:outerInputs.map(x=>x.value).join('')};const min=Number($('minLength').value)||4;const words=[];
+  for(const [word,score] of state.dictionary){if(word.length<min||!qualityAllowed(word,score)||!word.includes(puzzle.center))continue;let valid=true;let mask=0;for(let i=0;i<word.length;i++){const bit=word.charCodeAt(i)-97;if(bit<0||bit>25||!puzzle.allowed.has(word[i])){valid=false;break}mask|=(1<<bit)}if(!valid)continue;words.push({word,score,pangram:isPangram(word,puzzle.letters),historic:state.history.has(word),points:word.length===4?1:word.length+(isPangram(word,puzzle.letters)?7:0)})}
+  state.results=words;state.pangrams=words.filter(x=>x.pangram);state.activeLength='all';$('wordSearch').value='';renderAll();setActiveTab(state.activeTab);setStatus(`Tìm thấy ${fmt(words.length)} ứng viên phù hợp · ${fmt(state.pangrams.length)} pangram.`);saveSession();
+}
+function getVisibleWords(){let list=state.results.slice();const filter=state.activeLength;const q=$('wordSearch').value.trim().toLowerCase();if(filter!=='all'){if(filter==='12+')list=list.filter(x=>x.word.length>=12);else list=list.filter(x=>x.word.length===Number(filter))}if(q)list=list.filter(x=>x.word.includes(q));if($('hideChecked').checked)list=list.filter(x=>!state.checked.has(x.word));const mode=$('sortMode').value;if(mode==='alpha')list.sort((a,b)=>a.word.localeCompare(b.word));else if(mode==='length')list.sort((a,b)=>a.word.length-b.word.length||b.score-a.score||a.word.localeCompare(b.word));else if(mode==='longest')list.sort((a,b)=>b.word.length-a.word.length||b.score-a.score||a.word.localeCompare(b.word));else list.sort((a,b)=>b.score-a.score||b.word.length-a.word.length||a.word.localeCompare(b.word));return list}
+function renderLengthFilters(){const root=$('lengthFilters');root.replaceChildren();const lengths=[...new Set(state.results.map(x=>x.word.length))].sort((a,b)=>a-b);const items=[['all','All']];for(let i=4;i<=Math.min(11,Math.max(11,...lengths));i++)items.push([String(i),i+' letters']);if(lengths.some(x=>x>=12))items.push(['12+','12+']);for(const [value,label] of items){const count=value==='all'?state.results.length:value==='12+'?state.results.filter(x=>x.word.length>=12).length:state.results.filter(x=>x.word.length===Number(value)).length;const b=document.createElement('button');b.className='filter'+(state.activeLength===value?' active':'');b.dataset.length=value;b.textContent=`${label} · ${count}`;root.append(b)}}
+function renderWords(){const area=$('wordArea');area.replaceChildren();const list=getVisibleWords();if(!state.results.length){area.innerHTML='<div class="empty-state"><div class="bee">🐝</div>Không tìm thấy từ theo bộ lọc hiện tại.</div>'}else if(!list.length){area.innerHTML='<div class="empty">Không có từ trong filter này.</div>'}else{const grid=document.createElement('div');grid.className='word-grid';for(const item of list){const b=document.createElement('button');b.className='wordchip'+(item.historic?' historic':'')+(item.pangram?' pangram':'')+(state.checked.has(item.word)?' checked':'');b.type='button';b.dataset.word=item.word;b.title=(item.historic?'Từng xuất hiện trong archive NYT · ':'Candidate confidence · ')+item.word.length+' letters · click để đánh dấu đã tìm';b.textContent=item.word;if(item.historic){const tiny=document.createElement('span');tiny.className='tiny';tiny.textContent='★';b.append(tiny)}grid.append(b)}area.append(grid)}$('copyVisible').disabled=!list.length;$('copyAll').disabled=!state.results.length;$('exportTxt').disabled=!state.results.length}
+function renderPangrams(){const area=$('pangramArea');area.replaceChildren();$('pangramSub').textContent=`${fmt(state.pangrams.length)} từ sử dụng đủ cả 7 chữ cái.`;$('copyPangrams').disabled=!state.pangrams.length;if(!state.pangrams.length){area.innerHTML='<div class="empty">Không tìm thấy pangram theo bộ lọc đang chọn.</div>';return}const grid=document.createElement('div');grid.className='pangram-grid';const sorted=state.pangrams.slice().sort((a,b)=>b.score-a.score||b.word.length-a.word.length||a.word.localeCompare(b.word));for(const item of sorted){const card=document.createElement('div');card.className='pangram-card';const word=document.createElement('div');word.className='pangram-word';word.textContent=item.word;const meta=document.createElement('div');meta.className='pangram-meta';meta.textContent=`${item.word.length} letters · ${item.points} pts${item.historic?' · NYT archive':''}`;card.append(word,meta);grid.append(card)}area.append(grid)}
+function renderAnalysis(){const root=$('analysisContent');root.replaceChildren();if(!state.results.length){root.innerHTML='<div class="empty-state">Phân tích sẽ hiện sau khi giải puzzle.</div>';return}const total=state.results.reduce((n,x)=>n+x.points,0);const genius=Math.floor(total*.7);const best=state.results.reduce((a,b)=>a.word.length>=b.word.length?a:b);const historical=state.results.filter(x=>x.historic).length;
+  const top=document.createElement('div');top.className='analysis-top';[[fmt(total),'Total possible points'],[fmt(genius),'Genius estimate (70%)'],[best.word.toUpperCase(),'Longest candidate'],[fmt(historical),'Historically accepted']].forEach(([v,l])=>{const card=document.createElement('div');card.className='analysis-card';const b=document.createElement('b');b.textContent=v;const s=document.createElement('span');s.textContent=l;card.append(b,s);top.append(card)});root.append(top);
+  const title=document.createElement('h3');title.textContent='First-letter distribution';title.style.fontSize='12px';root.append(title);const wrap=document.createElement('div');wrap.className='letter-analysis';for(let i=0;i<26;i++){const ch=String.fromCharCode(97+i);const count=state.results.filter(x=>x.word[0]===ch).length;if(!count)continue;const item=document.createElement('div');item.className='letterstat';const b=document.createElement('b');b.textContent=ch.toUpperCase();const small=document.createElement('small');small.textContent=count+' words';item.append(b,small);wrap.append(item)}root.append(wrap);
+  const note=document.createElement('div');note.className='hint-box';note.innerHTML='<strong>Confidence key</strong><br>★ Historical match: từ đã có trong kho đáp án NYT được lưu trữ.<br>Common: từ thuộc nhóm từ phổ biến hoặc từ điển chính tả Mỹ.<br>Điểm số chỉ là ước lượng theo luật Spelling Bee, không phải điểm chính thức của NYT.';root.append(note)}
+function renderSide(){const total=state.results.length;const pang=state.pangrams.length;const pts=state.results.reduce((n,x)=>n+x.points,0);$('foundCount').textContent=fmt(total);$('pangramCount').textContent=fmt(pang);$('scoreCount').textContent=fmt(pts);$('wordsTabCount').textContent=fmt(total);$('pangramsTabCount').textContent=fmt(pang);$('resultSub').textContent=state.letters?`${state.letters.center.toUpperCase()} + ${[...state.letters.letters.slice(1)].join(' ').toUpperCase()} · ${fmt(total)} candidates · ${fmt(state.results.filter(x=>x.historic).length)} historical`: 'Nhập bộ chữ cái để bắt đầu tìm kiếm.';
+  const lengths=new Map();for(const item of state.results)lengths.set(item.word.length,(lengths.get(item.word.length)||0)+1);const max=Math.max(1,...lengths.values());const bar=$('sideBars');bar.replaceChildren();for(const [len,count] of [...lengths].sort((a,b)=>a[0]-b[0])){const row=document.createElement('div');row.className='barrow';const l=document.createElement('span');l.textContent=len+' let';const track=document.createElement('div');track.className='bar';const fill=document.createElement('i');fill.style.width=(count/max*100)+'%';track.append(fill);const n=document.createElement('b');n.textContent=fmt(count);n.style.textAlign='right';row.append(l,track,n);bar.append(row)}if(!lengths.size)bar.innerHTML='<div class="source-info">Chưa có dữ liệu.</div>'}
+function renderAll(){renderLengthFilters();renderWords();renderPangrams();renderAnalysis();renderSide()}
+function saveSession(){try{localStorage.setItem('bee-pro-session',JSON.stringify({center:centerInput.value,outer:outerInputs.map(x=>x.value),checked:[...state.checked].slice(0,1500)}))}catch(e){}}
+function restoreSession(){try{const saved=JSON.parse(localStorage.getItem('bee-pro-session')||'null');if(!saved)return;centerInput.value=saved.center||'';(saved.outer||[]).forEach((v,i)=>{if(outerInputs[i])outerInputs[i].value=v});state.checked=new Set(saved.checked||[]);updatePreview()}catch(e){}}
+function resetResults(){state.results=[];state.pangrams=[];state.letters=null;state.activeLength='all';renderAll();$('scoreCount').textContent='0';$('foundCount').textContent='0';$('pangramCount').textContent='0';$('resultSub').textContent='Nhập bộ chữ cái để bắt đầu tìm kiếm.';$('wordArea').innerHTML='<div class="empty-state"><div class="bee">🐝</div>Nhập 7 chữ cái rồi nhấn <b>Find words</b>.</div>';}
+function setLetters(center,outer){centerInput.value=(center||'').toUpperCase().slice(0,1);outerInputs.forEach((input,i)=>input.value=(outer||'')[i]?.toUpperCase()||'');updatePreview()}
+async function copyWords(words,label){if(!words.length)return;const text=words.join('\n');try{await navigator.clipboard.writeText(text);toast(`Copied ${words.length} ${label}.`)}catch(e){const area=document.createElement('textarea');area.value=text;document.body.append(area);area.select();document.execCommand('copy');area.remove();toast(`Copied ${words.length} ${label}.`)}}
+function downloadWords(words){const blob=new Blob([words.join('\n')+'\n'],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='spelling-bee-candidates.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Đã xuất danh sách từ.')}
+
+// Input UX: one character per hive cell, paste six letters into any outer cell.
+[centerInput,...outerInputs].forEach((input,index)=>{input.addEventListener('input',()=>{const raw=input.value.toUpperCase().replace(/[^A-Z]/g,'');if(index>0&&raw.length>1){const chars=raw.split('').slice(0,6);const start=index-1;chars.forEach((ch,j)=>{if(outerInputs[start+j])outerInputs[start+j].value=ch});const next=outerInputs[Math.min(5,start+chars.length)];if(next)next.focus()}else{input.value=raw.slice(0,1);if(input.value){if(index===0)outerInputs[0].focus();else if(index<6)outerInputs[index].focus()}}updatePreview()});input.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!input.value&&index>1)outerInputs[index-2].focus();if(e.key==='Enter')solve();if(e.key==='ArrowLeft'&&index>1)outerInputs[index-2].focus();if(e.key==='ArrowRight'&&index<6)outerInputs[index].focus()})});
+$('solveBtn').addEventListener('click',solve);
+$('randomBtn').addEventListener('click',()=>{const samples=[['A','CGINRV'],['I','KMNPUB'],['A','CILTUY'],['R','AJLMOY'],['H','ADEOPT']];const sample=samples[Math.floor(Math.random()*samples.length)];setLetters(sample[0],sample[1]);toast('Demo letters loaded.');if(state.dictionary.size)solve()});
+$('clearBtn').addEventListener('click',()=>{setLetters('','');resetResults();setStatus('Đã xóa bộ chữ cái.');centerInput.focus();saveSession()});
+$('reloadDict').addEventListener('click',()=>loadDictionary(true));
+$('quality').addEventListener('change',()=>{if(state.letters)solve()});$('minLength').addEventListener('change',()=>{if(state.letters)solve()});$('hideChecked').addEventListener('change',renderWords);$('wordSearch').addEventListener('input',renderWords);$('sortMode').addEventListener('change',renderWords);
+$('lengthFilters').addEventListener('click',e=>{const b=e.target.closest('[data-length]');if(!b)return;state.activeLength=b.dataset.length;renderLengthFilters();renderWords()});
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>setActiveTab(b.dataset.tab)));
+$('wordArea').addEventListener('click',e=>{const b=e.target.closest('[data-word]');if(!b)return;const word=b.dataset.word;if(state.checked.has(word))state.checked.delete(word);else state.checked.add(word);renderWords();saveSession()});
+$('copyVisible').addEventListener('click',()=>copyWords(getVisibleWords().map(x=>x.word),'visible words'));
+$('copyAll').addEventListener('click',()=>copyWords(state.results.slice().sort((a,b)=>a.word.localeCompare(b.word)).map(x=>x.word),'words'));
+$('copyPangrams').addEventListener('click',()=>copyWords(state.pangrams.map(x=>x.word),'pangrams'));
+$('exportTxt').addEventListener('click',()=>downloadWords(getVisibleWords().map(x=>x.word)));
+window.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();solve()}if(e.key==='Escape'&&document.activeElement!==centerInput&& !outerInputs.includes(document.activeElement)){$('wordSearch').value='';renderWords()}});
+restoreSession();setSourceStatus('Preparing dictionary...');loadDictionary(false);
+})();
+</script>
 </body>
 </html>
