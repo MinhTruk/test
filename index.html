@@ -375,7 +375,7 @@ const blobs=document.getElementById("blobs"), bl=[];
 /* ===== Thẻ + nút ===== */
 const grid=document.getElementById("grid");
 TOOLS.forEach((t,i)=>{
-  const on=i<6;
+  const on=i<8;
   const c=document.createElement("article");c.className="card";
   c.innerHTML=`
     <span class="tag ${on?"on":""}">${on?"Sẵn sàng":"Sắp ra mắt"}</span>
